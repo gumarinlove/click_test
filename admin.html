@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>관리자 페이지</title>
+</head>
+<body>
+    <div id="login-box">
+        <input type="password" id="password" placeholder="비밀번호">
+        <button onclick="checkAdmin()">로그인</button>
+    </div>
+
+    <div id="admin-panel" style="display:none;">
+        <h2>방문자 IP 목록</h2>
+        <table id="ip-table" border="1">
+            <tr><th>IP 주소</th><th>차단</th></tr>
+            <!-- 서버에서 가져온 IP가 여기에 출력됩니다 -->
+        </table>
+    </div>
+
+    <script>
+        function checkAdmin() {
+            const pwd = document.getElementById('password').value;
+            if (pwd === "1234") {
+                document.getElementById('login-box').style.display = 'none';
+                document.getElementById('admin-panel').style.display = 'block';
+                loadIpList();
+            } else {
+                alert("비밀번호가 틀렸습니다.");
+            }
+        }
+
+        function loadIpList() {
+            // 서버로부터 IP 목록을 불러오는 함수
+            console.log("서버에서 IP 데이터를 가져옵니다.");
+        }
+
+        function banIp(ip) {
+            alert(ip + " 차단 요청 완료 (서버 연동 필요)");
+        }
+    </script>
+</body>
+</html>
